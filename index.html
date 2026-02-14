@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love Ann ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      font-family:'Segoe UI', Tahoma, sans-serif;
+      background:linear-gradient(120deg,#ff758c,#ff7eb3);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      text-align:center;
+      color:white;
+    }
+
+    .container{
+      width:95%;
+      max-width:420px;
+      height:95vh;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius:20px;
+      padding:15px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      animation:fadeIn 1.5s ease;
+    }
+
+    h1{
+      font-size:1.4em;
+      margin:5px 0;
+    }
+
+    .typing{
+      font-size:1em;
+      line-height:1.6;
+      min-height:160px;
+    }
+
+    button{
+      background:#fff;
+      border:none;
+      padding:12px 25px;
+      border-radius:30px;
+      font-size:16px;
+      color:#ff4d6d;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .hearts span{
+      position:fixed;
+      bottom:-10px;
+      font-size:22px;
+      animation:float 7s linear infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0); opacity:1;}
+      100%{transform:translateY(-110vh); opacity:0;}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(20px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    audio{display:none;}
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💖 Happy Valentine's Day Ann 💖</h1>
+
+  <div class="typing" id="typing"></div>
+
+  <button onclick="surprise()">Tap for a Surprise 💝</button>
+
+  <p id="surpriseText"></p>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_18c5c1e9b5.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = "My dearest Ann ❤️\n\nI decided to code this little world just for you.\nEvery line here carries my feelings, every animation carries my love.\n\nYou make my days brighter, my nights warmer, and my heart happier.\n\nI promise to always care, support, and love you endlessly.\n\nHappy Valentine’s Day my love 💕\n\nForever yours,\nCharles ❤️";
+
+let i = 0;
+const speed = 40;
+const typing = document.getElementById("typing");
+
+function typeWriter(){
+  if(i < text.length){
+    typing.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+typeWriter();
+
+function surprise(){
+  document.getElementById("surpriseText").innerHTML =
+    "🌹 Ann, you are the most beautiful gift life has ever given me. I love you endlessly 💖";
+}
+
+function createHearts(){
+  const heart = document.createElement("span");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(()=>{heart.remove()},7000);
+}
+
+setInterval(createHearts,300);
+</script>
+
+</body>
+</html>
